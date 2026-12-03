@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f1df">
+  <title>BARA AI — Hand-drawn assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="paper-grain"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">B<span>✳</span></div>
+        <div><div class="brand-name">Bara Ai</div><div class="brand-sub">YOUR LITTLE AI BUDDY</div></div>
+        <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Tutup">×</button>
+      </div>
+      <button class="new-chat sketch-button" id="newChat"><span>＋</span> Chat baru</button>
+      <div class="side-label">RUANG OBROLAN <span>✎</span></div>
+      <div class="history-list" id="historyList"></div>
+      <div class="sidebar-bottom">
+        <div class="mini-note">“Ide besar dimulai dari satu pertanyaan kecil.”</div>
+        <button class="side-action" id="openSettings"><span>⚙</span> Pengaturan AI</button>
+        <button class="side-action" id="exportChats"><span>⇩</span> Export percakapan</button>
+        <label class="side-action import-label"><span>⇧</span> Import percakapan<input type="file" id="importFile" accept="application/json"></label>
+        <div class="profile"><div class="avatar">B</div><div><b>BARA WORKSPACE</b><small>Local storage aktif</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+        <div class="crumb">Workspace <span>/</span> <b id="topTitle">Obrolan baru</b></div>
+        <div class="top-actions">
+          <span class="save-indicator"><i></i> Tersimpan lokal</span>
+          <button class="icon-btn" id="clearCurrent" title="Hapus percakapan">⌫</button>
+        </div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="sun-doodle">✳</div>
+          <div class="eyebrow">HALO, TEMAN! SENANG KETEMU KAMU</div>
+          <h1>What’s on your<br><span>mind today?</span></h1>
+          <p>Aku Bara, teman brainstorming, coding, belajar,<br class="desktop-only"> dan segala ide random yang kamu punya.</p>
+          <div class="prompt-cards">
+            <button class="prompt-card" data-prompt="Bantu aku membuat website keren dengan HTML, CSS, dan JavaScript."><span>⌘</span><b>Bikin sesuatu</b><small>Mulai proyek kreatif</small><i>↗</i></button>
+            <button class="prompt-card" data-prompt="Jelaskan konsep yang sulit dengan bahasa sederhana dan contoh."><span>✎</span><b>Belajar bareng</b><small>Ubah rumit jadi mudah</small><i>↗</i></button>
+            <button class="prompt-card" data-prompt="Bantu aku mencari ide-ide unik untuk proyek baru."><span>☼</span><b>Cari inspirasi</b><small>Temukan ide segar</small><i>↗</i></button>
+          </div>
+          <div class="welcome-foot">DIBUAT DENGAN SEDIKIT KOPI & BANYAK IMAJINASI <span>♡</span></div>
+        </div>
+        <div class="messages" id="messages"></div>
+        <div class="typing hidden" id="typing"><span></span><span></span><span></span><em>Bara lagi mikir...</em></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer-paper">
+          <textarea id="messageInput" rows="1" placeholder="Tulis sesuatu untuk Bara... (Enter untuk kirim)"></textarea>
+          <div class="composer-tools">
+            <div class="composer-hint"><span>✳</span> AI bisa saja keliru. Cek ulang info penting, ya.</div>
+            <div class="composer-right"><span id="charCount">0</span><button id="sendBtn" class="send-btn" aria-label="Kirim pesan">➤</button></div>
+          </div>
+        </div>
+        <div class="footer-caption">BARA AI <span>·</span> DEEPSEEK V4 PRO <span>·</span> MADE FOR CURIOUS MINDS</div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <section class="settings-modal sketch-card">
+      <div class="modal-head"><div><div class="eyebrow">PERSONALIZE YOUR BARA</div><h2>Pengaturan AI <span>✎</span></h2></div><button class="icon-btn" id="closeSettings">×</button></div>
+      <label class="field-label" for="systemPrompt">SYSTEM PROMPT <small>Atur karakter dan cara Bara menjawab</small></label>
+      <textarea id="systemPrompt" class="system-prompt" rows="7"></textarea>
+      <div class="range-head"><label class="field-label" for="temperature">CREATIVITY / TEMPERATURE</label><b id="tempValue">0.7</b></div>
+      <input id="temperature" type="range" min="0" max="2" step="0.1" value="0.7">
+      <div class="range-labels"><span>Lebih fokus</span><span>Lebih kreatif</span></div>
+      <div class="settings-note">✳ Pengaturan disimpan di browser perangkat ini.</div>
+      <div class="modal-actions"><button class="sketch-button light" id="resetSettings">Reset default</button><button class="sketch-button primary" id="saveSettings">Simpan pengaturan ✓</button></div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+  </html>
