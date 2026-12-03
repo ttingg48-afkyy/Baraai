@@ -21,13 +21,27 @@ function makeChat() {
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function markdown(text) {
   let s = escapeHtml(text);
-  s = s.replace(/```([\w-]*)\n([\s\S]*?)```/g, (_,lang,code) => `<pre><code>${code.trim()}</code></pre>`);
+  // Fenced code blocks become self-contained code cards with language + copy control.
+  s = s.replace(/```([\w#+.-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+    const language = (lang || "CODE").toUpperCase();
+    const safeCode = code.replace(/\n$/, "");
+    const encoded = encodeURIComponent(safeCode);
+    return `<section class="code-card">
+      <header class="code-head"><span class="code-language"><i></i>${language}</span>
+      <button class="code-copy" type="button" data-code="${encoded}">▢ Salin kode</button></header>
+      <pre><code>${safeCode}</code></pre>
+    </section>`;
+  });
   s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
   s = s.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>").replace(/\*(.*?)\*/g, "<em>$1</em>");
   s = s.replace(/^### (.*)$/gm,"<h3>$1</h3>").replace(/^## (.*)$/gm,"<h2>$1</h2>");
   s = s.replace(/^\s*[-*] (.*)$/gm,"<li>$1</li>");
   s = s.replace(/(?:<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`);
-  return s.split(/\n{2,}/).map(part => part.startsWith("<pre>") || part.startsWith("<ul>") || part.startsWith("<h") ? part : `<p>${part.replace(/\n/g,"<br>")}</p>`).join("");
+  return s.split(/\n{2,}/).map(part =>
+    part.startsWith("<section") || part.startsWith("<ul>") || part.startsWith("<h")
+      ? part
+      : `<p>${part.replace(/\n/g,"<br>")}</p>`
+  ).join("");
 }
 function renderHistory() {
   const el=$("#historyList"); el.innerHTML="";
@@ -52,6 +66,13 @@ function renderChat() {
     messages.appendChild(wrap);
   });
   messages.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(chat.messages[+b.dataset.copy].content);toast("Jawaban disalin!");});
+  messages.querySelectorAll(".code-copy").forEach(b=>b.onclick=async()=>{
+    try {
+      await navigator.clipboard.writeText(decodeURIComponent(b.dataset.code));
+      b.textContent="✓ Tersalin";
+      setTimeout(()=>b.textContent="▢ Salin kode",1500);
+    } catch { toast("Clipboard tidak tersedia di browser ini."); }
+  });
   messages.querySelectorAll("[data-again]").forEach(b=>b.onclick=()=>regenerate());
   $("#chatArea").scrollTop=$("#chatArea").scrollHeight;
   renderHistory();
