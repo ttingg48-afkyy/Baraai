@@ -39,6 +39,7 @@ Buka `http://localhost:3000`.
 - Riwayat percakapan tersimpan di browser (`localStorage`)
 - Export dan import backup JSON
 - Copy jawaban dan regenerate
+- Tampilan blok kode dengan label bahasa, horizontal scroll, dan tombol Salin Kode
 
 ## Catatan keamanan
 
